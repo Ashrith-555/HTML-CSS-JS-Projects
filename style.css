@@ -1,0 +1,135 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65) blur(1px);
+    transform: scale(1.03);
+    z-index: 0;
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.15),
+        transparent 40%,
+        rgba(0, 0, 0, 0.3)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.person {
+    position: absolute;
+    height: 95%;
+    width: auto;
+    max-width: 95%;
+    object-fit: contain;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    z-index: 2;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.4);
+}
+
+.floating {
+    position: absolute;
+    width: 135px;
+    height: 165px;
+    object-fit: cover;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    opacity: 0;
+    border: 2px solid white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    animation: appear 1s ease-out forwards;
+}
+
+.img1 {
+    --x: -55px;
+    --y: -75px;
+    --rot: -5deg;
+    animation-delay: 0s;
+}
+
+.img2 {
+    --x: 50px;
+    --y: -65px;
+    --rot: 4deg;
+    animation-delay: 1s;
+}
+
+.img3 {
+    --x: -60px;
+    --y: 5px;
+    --rot: 3deg;
+    animation-delay: 2s;
+}
+
+.img4 {
+    --x: 55px;
+    --y: 15px;
+    --rot: -4deg;
+    animation-delay: 3s;
+}
+
+.img5 {
+    --x: -45px;
+    --y: 85px;
+    --rot: -3deg;
+    animation-delay: 4s;
+}
+
+.img6 {
+    --x: 45px;
+    --y: 90px;
+    --rot: 5deg;
+    animation-delay: 5s;
+}
+
+.img7 {
+    --x: 0px;
+    --y: 0px;
+    --rot: 2deg;
+    animation-delay: 6s;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--x)),
+            calc(-50% + var(--y))
+        ) scale(0.5) rotate(var(--rot));
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(
+            calc(-50% + var(--x)),
+            calc(-50% + var(--y))
+        ) scale(1) rotate(var(--rot));
+    }
+}
