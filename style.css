@@ -42,7 +42,7 @@ body {
 
 .person {
     position: absolute;
-    height: 95%;
+    height: 100%;
     width: auto;
     max-width: 95%;
     object-fit: contain;
@@ -57,63 +57,76 @@ body {
     position: absolute;
     width: 135px;
     height: 165px;
-    object-fit: cover;
+   object-fit: cover;
+    object-position: center;
     left: 50%;
     top: 50%;
     z-index: 3;
     opacity: 0;
+    display: block;
+    box-sizing: border-box;
+    overflow: hidden;
     border: 2px solid white;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    animation: appear 1s ease-out forwards;
-}
 
+    animation:
+        appear 1s ease-out var(--delay) forwards,
+        disappear 0.4s ease-in var(--out-delay) forwards;
+}
 .img1 {
     --x: -55px;
     --y: -75px;
     --rot: -5deg;
-    animation-delay: 0s;
+    --delay: 0s;
+    --out-delay: 10s;
 }
 
 .img2 {
     --x: 50px;
     --y: -65px;
     --rot: 4deg;
-    animation-delay: 1s;
+    --delay: 1s;
+    --out-delay: 10.7s;
 }
 
 .img3 {
     --x: -60px;
     --y: 5px;
     --rot: 3deg;
-    animation-delay: 2s;
+    --delay: 2s;
+    --out-delay: 11s;
 }
 
 .img4 {
     --x: 55px;
     --y: 15px;
     --rot: -4deg;
-    animation-delay: 3s;
+    --delay: 3s;
+    --out-delay: 12s;
 }
 
 .img5 {
     --x: -45px;
     --y: 85px;
     --rot: -3deg;
-    animation-delay: 4s;
+    --delay: 4s;
+    --out-delay: 12s;
 }
 
 .img6 {
     --x: 45px;
     --y: 90px;
     --rot: 5deg;
-    animation-delay: 5s;
+    --delay: 5s;
+    --out-delay: 13s;
 }
 
 .img7 {
     --x: 0px;
     --y: 0px;
     --rot: 2deg;
-    animation-delay: 6s;
+    --delay: 6s;
+    --out-delay: 12s;
 }
 
 @keyframes appear {
@@ -131,5 +144,14 @@ body {
             calc(-50% + var(--x)),
             calc(-50% + var(--y))
         ) scale(1) rotate(var(--rot));
+    }
+}
+@keyframes disappear {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
     }
 }
